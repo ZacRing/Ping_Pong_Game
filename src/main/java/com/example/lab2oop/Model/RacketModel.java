@@ -1,25 +1,27 @@
 package com.example.lab2oop.Model;
 
 public class RacketModel {
-    private double height,width;
-    private double x,y;
-    private CircleCanvas canvas;
+    private double height = 100;
+    private double width = 15;
+    private double x;
+    private GameCanvas canvas;
+    private double y;
+
 
     public RacketModel(){
 
     }
 
-    public RacketModel(double x, double y, double height, double width) {
-        this.height = height;
-        this.width = width;
+    public RacketModel(GameCanvas canvas, double x) {
+        this.canvas = canvas;
         this.x = x;
-        this.y = y;
+        this.y = canvas.getBaseHeight() / 2 - height / 2;
     }
 
     public void move(double delta){
-        double newX = x + delta;
-        if(newX >=0 && newX <= canvas.getWidth() - width){
-            x = newX;
+        double newY = y + delta;
+        if(newY >=0 && newY <= canvas.getBaseHeight() - height){
+            y = newY;
         }
 
     }

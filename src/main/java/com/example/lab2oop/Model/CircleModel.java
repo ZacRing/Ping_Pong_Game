@@ -1,7 +1,7 @@
 package com.example.lab2oop.Model;
 
 public class CircleModel {
-    double x,y,diameter, velocity,acceleration;
+    double x,y,diameter;
 
     public CircleModel(){
 
@@ -14,6 +14,10 @@ public class CircleModel {
 
     }
 
+    public void move(double dx, double dy){
+        x += dx;
+        y += dy;
+    }
     public double getY() {
         return y;
     }
@@ -38,19 +42,4 @@ public class CircleModel {
         this.x = x;
     }
 
-    public double getVelocity() {
-        return velocity;
-    }
-
-    public void setVelocity(double velocity) {
-        this.velocity = velocity;
-    }
-
-    public double getAcceleration() {
-        return acceleration;
-    }
-
-    public void setAcceleration(double acceleration) {
-        this.acceleration = acceleration;
-    }
 }
