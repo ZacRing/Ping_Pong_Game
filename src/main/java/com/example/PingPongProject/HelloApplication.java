@@ -1,4 +1,4 @@
-package com.example.lab2oop;
+package com.example.PingPongProject;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;

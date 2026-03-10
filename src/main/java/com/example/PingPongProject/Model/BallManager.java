@@ -1,5 +1,6 @@
-package com.example.lab2oop.Model;
+package com.example.PingPongProject.Model;
 
+import com.example.PingPongProject.GameCanvas;
 import javafx.application.Platform;
 
 public class BallManager implements Runnable{
@@ -16,6 +17,7 @@ public class BallManager implements Runnable{
 
     private boolean waitingToRespawn = false;
     private long respawnTime = 0;
+
     public BallManager(GameCanvas canvas, RacketModel racketPlayerOne, RacketModel racketPlayerTwo, Game game){
         this.canvas = canvas;
         this.racketPlayerOne = racketPlayerOne;
@@ -36,7 +38,7 @@ public class BallManager implements Runnable{
 
     private void resetBall(){
         waitingToRespawn = true;
-        respawnTime = System.currentTimeMillis() + 1000;
+        respawnTime = System.currentTimeMillis() + 2000;
 
         ball.setX(-100);
         ball.setY(-100);
@@ -52,8 +54,8 @@ public class BallManager implements Runnable{
 
                 if(waitingToRespawn){
                     if(System.currentTimeMillis() >= respawnTime) {
-                        ball.setX(canvas.getWidth() / 2);
-                        ball.setY(canvas.getHeight() / 2);
+                        ball.setX(canvas.getBaseWidth() / 2);
+                        ball.setY(canvas.getBaseHeight() / 2);
                         xSpeed = (Math.random() < 0.5 ? -1 : 1) * Math.abs(xSpeed);
                         ySpeed = (Math.random() < 0.5 ? -1 : 1) * Math.abs(ySpeed);
                         waitingToRespawn = false;
@@ -66,15 +68,20 @@ public class BallManager implements Runnable{
 
                 if(CollisionManager.isLeftWallCollision(ball, canvas)){
                     game.increasePlayerTwoScore();
-
                     resetBall();
                 }
                 if(CollisionManager.isRightWallCollision(ball, canvas)){
                     game.increasePlayerOneScore();
                     resetBall();
                 }
-                if (CollisionManager.isTopCollision(ball, canvas) || CollisionManager.isBottomCollision(ball, canvas)){
-                    ySpeed = -ySpeed;
+                if (CollisionManager.isTopCollision(ball, canvas)){
+                    ball.setY(ball.getDiameter() / 2);
+                    ySpeed = Math.abs(ySpeed);
+                }
+
+                if(CollisionManager.isBottomCollision(ball, canvas)){
+                    ball.setY(canvas.getBaseHeight()-ball.getDiameter() / 2);
+                    ySpeed = -Math.abs(ySpeed);
                 }
 
                 if(CollisionManager.isRacketCollision(ball, racketPlayerOne, canvas))
@@ -84,10 +91,6 @@ public class BallManager implements Runnable{
 
                 if(CollisionManager.isRacketCollision(ball, racketPlayerTwo, canvas)){
                     xSpeed = -Math.abs(xSpeed);
-                }
-                if (ball.getY() - (ball.getDiameter() / 2) >= canvas.getHeight()) {
-                    game.gameOver();
-                    running = false;
                 }
 
                 canvas.clear();

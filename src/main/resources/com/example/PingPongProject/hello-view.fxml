@@ -10,7 +10,7 @@
 <?import javafx.scene.canvas.Canvas?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-                fx:controller="com.example.lab2oop.HelloController">
+                fx:controller="com.example.PingPongProject.HelloController">
     <top>
         <VBox>
        <MenuBar>
@@ -32,7 +32,7 @@
         </VBox>
     </top>
         <center>
-            <StackPane>
+            <StackPane fx:id="gamePane">
         <Canvas fx:id="gameCanvas"/>
             </StackPane>
         </center>

@@ -1,4 +1,4 @@
-package com.example.lab2oop.Model;
+package com.example.PingPongProject.Model;
 
 public class CircleModel {
     double x,y,diameter;

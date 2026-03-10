@@ -1,5 +1,6 @@
-package com.example.lab2oop.Model;
+package com.example.PingPongProject.Model;
 
+import com.example.PingPongProject.GameCanvas;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
 

@@ -1,7 +1,9 @@
-package com.example.lab2oop.Model;
+package com.example.PingPongProject.Model;
+
+import com.example.PingPongProject.GameCanvas;
 
 public class RacketModel {
-    private double height = 100;
+    private double height = 150;
     private double width = 15;
     private double x;
     private GameCanvas canvas;

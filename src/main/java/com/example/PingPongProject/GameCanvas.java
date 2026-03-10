@@ -1,5 +1,7 @@
-package com.example.lab2oop.Model;
+package com.example.PingPongProject;
 
+import com.example.PingPongProject.Model.CircleModel;
+import com.example.PingPongProject.Model.RacketModel;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;

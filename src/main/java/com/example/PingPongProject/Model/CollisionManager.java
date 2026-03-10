@@ -1,4 +1,5 @@
-package com.example.lab2oop.Model;
+package com.example.PingPongProject.Model;
+import com.example.PingPongProject.GameCanvas;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 
