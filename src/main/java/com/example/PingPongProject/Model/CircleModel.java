@@ -1,45 +1,47 @@
 package com.example.PingPongProject.Model;
 
-public class CircleModel {
-    double x,y,diameter;
+public class CircleModel extends PosAndSpeed implements Resizable {
+    private Game game;
+    private double radius;
 
-    public CircleModel(){
-
+    public CircleModel(double posX, double posY, Game game, double radius, double speedX, double speedY){
+        super(posX, posY, speedX, speedY);
+        this.radius = radius;
+        this.game = game;
     }
 
-    public CircleModel(double x, double y, double diameter) {
-        this.y = y;
-        this.diameter = diameter;
-        this.x = x;
-
-    }
 
     public void move(double dx, double dy){
-        x += dx;
-        y += dy;
-    }
-    public double getY() {
-        return y;
+        posX += dx;
+        posY += dy;
     }
 
-    public void setY(double y) {
-        this.y = y;
+    @Override
+    public void resizeX(double factor){
+        posX *= factor;
+        radius *= factor;
+        speedX *= factor;
     }
 
-    public double getDiameter() {
-        return diameter;
+    @Override
+    public void resizeY(double factor){
+        posY *= factor;
+        speedY *= factor;
     }
 
-    public void setDiameter(double diameter) {
-        this.diameter = diameter;
+    public Game getGame() {
+        return game;
     }
 
-    public double getX() {
-        return x;
+    public void setGame(Game game) {
+        this.game = game;
     }
 
-    public void setX(double x) {
-        this.x = x;
+    public double getRadius() {
+        return radius;
     }
 
+    public void setRadius(double radius) {
+        this.radius = radius;
+    }
 }

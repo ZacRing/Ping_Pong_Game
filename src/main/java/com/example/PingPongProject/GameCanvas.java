@@ -1,46 +1,58 @@
 package com.example.PingPongProject;
 
 import com.example.PingPongProject.Model.CircleModel;
+import com.example.PingPongProject.Model.Game;
 import com.example.PingPongProject.Model.RacketModel;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import com.example.PingPongProject.Model.Player;
 
-public class GameCanvas {
+public class GameCanvas extends Canvas{
 
-    private final Canvas canvas;
-    private final GraphicsContext gc;
+    private double previousWidth;
+    private double previousHeight;
+    private final Game game;
 
-    private final double baseWidth = 800;
-    private final double baseHeight = 600;
-
-    public GameCanvas(Canvas canvas) {
-        this.canvas = canvas;
-        this.gc = canvas.getGraphicsContext2D();
+    public GameCanvas(Game game, double width, double height) {
+        super(width, height);
+        this.game = game;
+        this.previousWidth = width;
+        this.previousHeight = height;
+    }
+    @Override
+    public boolean isResizable(){
+        return true;
     }
 
-    public void clear() {
+    @Override
+    public void resize(double width, double height){
+        double factorX = width / previousWidth;
+        double factorY = height / previousHeight;
+
+        game.resizeX(factorX);
+        game.resizeY(factorY);
+
+        previousWidth = width;
+        previousHeight = height;
+        super.setWidth(width);
+        super.setHeight(height);
+        draw();
+    }
+
+   public void draw(){
+        GraphicsContext gc = getGraphicsContext2D();
         gc.setFill(Color.BLACK);
-        gc.fillRect(0, 0, canvas.getWidth(), canvas.getHeight());
-    }
+        gc.fillRect(0,0, getWidth(), getHeight());
 
-    public void drawRectangle(RacketModel racket) {
-        double scaleX = canvas.getWidth() / baseWidth;
-        double scaleY = canvas.getHeight() / baseHeight;
+        RacketModel racketOne = game.getPlayer1().getRacket();
+        RacketModel racketTwo = game.getPlayer2().getRacket();
+        CircleModel ball = game.getBall();
 
         gc.setFill(Color.WHITE);
-        gc.fillRect(racket.getX() * scaleX, racket.getY() * scaleY, racket.getWidth() * scaleX, racket.getHeight() * scaleY);
+        gc.fillRect(racketOne.getPosX(), racketOne.getPosY(), racketOne.getWidth(), racketOne.getHeight());
+        gc.fillRect(racketTwo.getPosX(), racketTwo.getPosY(), racketTwo.getWidth(), racketTwo.getHeight());
+        gc.fillOval(ball.getPosX() - ball.getRadius(), ball.getPosY() - ball.getRadius(), ball.getRadius() * 2, ball.getRadius() * 2);
     }
-
-    public void drawCircle(CircleModel ball) {
-        gc.setFill(Color.WHITE);
-        double scaleX = canvas.getWidth() / baseWidth;
-        double scaleY = canvas.getHeight() / baseHeight;
-        gc.fillOval((ball.getX() * scaleX) - ((ball.getDiameter() * scaleX) / 2), (ball.getY() * scaleY) - ((ball.getDiameter() * scaleY) / 2), ball.getDiameter() * scaleX, ball.getDiameter() * scaleY);
-    }
-    public double getWidth() {return canvas.getWidth(); }
-    public double getHeight() {return canvas.getHeight(); }
-    public double getBaseWidth() {return baseWidth; }
-    public double getBaseHeight() {return baseHeight; }
 }
 

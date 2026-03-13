@@ -1,31 +1,14 @@
 package com.example.PingPongProject.Model;
 
-import com.example.PingPongProject.GameCanvas;
-
-public class RacketModel {
-    private double height = 150;
-    private double width = 15;
-    private double x;
-    private GameCanvas canvas;
-    private double y;
+public class RacketModel extends PosAndSpeed implements  Resizable {
+    private double height;
+    private double width;
 
 
-    public RacketModel(){
-
-    }
-
-    public RacketModel(GameCanvas canvas, double x) {
-        this.canvas = canvas;
-        this.x = x;
-        this.y = canvas.getBaseHeight() / 2 - height / 2;
-    }
-
-    public void move(double delta){
-        double newY = y + delta;
-        if(newY >=0 && newY <= canvas.getBaseHeight() - height){
-            y = newY;
-        }
-
+    public RacketModel(double posX, double posY, double width, double height, double speedX, double speedY){
+        super(posX, posY, speedX, speedY);
+        this.width = width;
+        this.height = height;
     }
 
     public double getHeight() {
@@ -44,19 +27,24 @@ public class RacketModel {
         this.width = width;
     }
 
-    public double getX() {
-        return x;
+    public void move(double delta, double limit ){
+        double newY = posY + delta;
+        if(newY >=0 && newY <= limit - height){
+            posY= newY;
+        }
     }
 
-    public void setX(double x) {
-        this.x = x;
+    @Override
+    public void resizeX(double factor){
+        posX *= factor;
+        width *= factor;
+        speedX *= factor;
     }
 
-    public double getY() {
-        return y;
-    }
-
-    public void setY(double y) {
-        this.y = y;
+    @Override
+    public void resizeY(double factor){
+        posY *= factor;
+        height *= factor;
+        speedY *= factor;
     }
 }

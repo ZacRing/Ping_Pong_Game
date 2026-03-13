@@ -5,48 +5,26 @@ import javafx.scene.shape.Rectangle;
 
 public class CollisionManager {
 
-    public static boolean isRacketCollision(CircleModel ball, RacketModel racket, GameCanvas canvas){
-        double scaleX = canvas.getWidth() / canvas.getBaseWidth();
-        double scaleY = canvas.getHeight() / canvas.getBaseHeight();
-
-        double ballX = ball.getX() * scaleX;
-        double ballY = ball.getY() * scaleY;
-        double radius = (ball.getDiameter() / 2) * ((scaleX + scaleY) / 2);
-
-        double racketX = racket.getX() * scaleX;
-        double racketY = racket.getY() * scaleY;
-        double racketW = racket.getWidth() * scaleX;
-        double racketH = racket.getHeight() * scaleY;
-
-        return new Rectangle(racketX,racketY,racketW,racketH).intersects(new Circle(ballX, ballY, radius).getBoundsInParent());
+    public static boolean isRacketCollision(CircleModel ball, RacketModel racket){
+        return new Rectangle(racket.getPosX(), racket.getPosY(), racket.getWidth(), racket.getHeight()).intersects(new Circle(ball.getPosX(), ball.getPosY(), ball.getRadius()).getBoundsInParent());
     }
 
 
-    public static boolean isLeftWallCollision(CircleModel ball, GameCanvas canvas){
-        double scaleX = canvas.getWidth() / canvas.getBaseWidth();
-        double ballX = ball.getX() * scaleX;
-        double radius = (ball.getDiameter() / 2) * scaleX;
-        return ballX <= radius;
+    public static boolean isLeftWallCollision(CircleModel ball){
+
+        return ball.getPosX() <= ball.getRadius();
     }
 
     public static boolean isRightWallCollision(CircleModel ball, GameCanvas canvas){
-        double scaleX = canvas.getWidth() / canvas.getBaseWidth();
-        double ballX = ball.getX() * scaleX;
-        double radius = (ball.getDiameter() / 2) * scaleX;
-        return ballX + radius >= canvas.getWidth();
+        return ball.getPosX() + ball.getRadius() >= canvas.getWidth();
     }
 
-    public static boolean isTopCollision(CircleModel ball, GameCanvas canvas){
-        double scaleY = canvas.getHeight() / canvas.getBaseHeight();
-        double ballY = ball.getY() * scaleY;
-        double radius = (ball.getDiameter() / 2) * scaleY;
-        return ballY <= radius;
+    public static boolean isTopCollision(CircleModel ball){
+        return ball.getPosY() <= ball.getRadius();
     }
 
     public static boolean isBottomCollision(CircleModel ball, GameCanvas canvas){
-        double scaleY = canvas.getHeight() / canvas.getBaseHeight();
-        double ballY = ball.getY() * scaleY;
-        double radius = (ball.getDiameter() / 2) * scaleY;
-        return ballY + radius >= canvas.getHeight();
+
+        return ball.getPosY() + ball.getRadius() >= canvas.getHeight();
     }
 }

@@ -1,55 +1,62 @@
 package com.example.PingPongProject.Model;
 
-import com.example.PingPongProject.GameCanvas;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Label;
+public class Game implements Resizable {
+    private final Player player1, player2;
+    private final CircleModel ball;
+    private double dimensionX;
+    private double dimensionY;
+    private int target = 10;
 
-public class Game {
-    private final GameCanvas canvas;
-    private final BallManager ballManager;
-    private final RacketModel playerOneRacket;
-    private final RacketModel playerTwoRacket;
-    private final Label playerOneScore;
-    private final Label playerTwoScore;
-    private int scoreP1 = 0;
-    private int scoreP2 =0;
-
-    public Game(Canvas fxCanvas, Label playerOneScore, Label playerTwoScore){
-        this.canvas = new GameCanvas(fxCanvas);
-        this.playerOneScore = playerOneScore;
-        this.playerTwoScore = playerTwoScore;
-        this.playerOneRacket = new RacketModel(canvas, 30);
-        this.playerTwoRacket = new RacketModel(canvas, 760);
-        this.ballManager = new BallManager(this.canvas, this.playerOneRacket, this.playerTwoRacket, this);
+    public Game(double dimensionX, double dimensionY, CircleModel ball, Player playerOne, Player playerTwo) {
+        this.dimensionX = dimensionX;
+        this.dimensionY = dimensionY;
+        this.ball = ball;
+        this.player1 = playerOne;
+        this.player2 = playerTwo;
     }
 
-    public void start() {ballManager.start(); }
-
-    public void increasePlayerOneScore() {
-        scoreP1++;
-        playerOneScore.setText("Player 1: " + scoreP1);
+    @Override
+    public void resizeX(double factor){
+        dimensionX *= factor;
+        if(ball!= null) ball.resizeX(factor);
+        if(player1 != null) player1.resizeX(factor);
+        if(player2 != null) player2.resizeX(factor);
     }
 
-    public void increasePlayerTwoScore(){
-        scoreP2++;
-        playerTwoScore.setText("Player 2: " + scoreP2);
+    @Override
+    public void resizeY(double factor){
+        dimensionY *= factor;
+        if(ball!= null) ball.resizeY(factor);
+        if(player1 != null) player1.resizeY(factor);
+        if(player2 != null) player2.resizeY(factor);
     }
 
-    public void gameOver() {
-        if(scoreP1 > scoreP2){
-        playerOneScore.setText("Game Over Player One Wins!");
-        playerTwoScore.setText("");
-        } else if(scoreP2 > scoreP1){
-            playerOneScore.setText("");
-            playerTwoScore.setText("Game Over Player Two Wins!");
-        }
-        else{
-            playerOneScore.setText("Its a Draw!");
-            playerTwoScore.setText("Its a Draw!");
-        }
-        ballManager.stop();
+    public Player getPlayer1() {
+        return player1;
     }
 
-    public RacketModel getPlayerOneRacket() {return playerOneRacket; }
-    public RacketModel getPlayerTwoRacket() {return playerTwoRacket; }
+    public Player getPlayer2() {
+        return player2;
+    }
+
+    public CircleModel getBall() {
+        return ball;
+    }
+
+    public double getDimensionX() {
+        return dimensionX;
+    }
+
+    public double getDimensionY() {
+        return dimensionY;
+    }
+
+    public int getTarget() {
+        return target;
+    }
+
+    public void setTarget(int target) {
+        this.target = target;
+    }
 }
+
