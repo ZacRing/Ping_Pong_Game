@@ -11,6 +11,9 @@ public class BallManager implements Runnable{
     private final CircleModel ball;
     private final Player playerOne;
     private final Player playerTwo;
+    private int bounceCount = 0;
+    private int bouncesPerSpeedIncreases = 5;
+    private boolean paused = false;
 
 
     private double xSpeed = (Math.random() < 0.5 ? -1 : 1) * 5;
@@ -43,6 +46,29 @@ public class BallManager implements Runnable{
         running = false;
     }
 
+    public void togglePause() {
+        paused = !paused;
+    }
+    public void restart() {
+        playerOne.setScore(0);
+        playerTwo.setScore(0);
+        ball.setPosX(canvas.getWidth() / 2);
+        ball.setPosY(canvas.getHeight() / 2);
+        xSpeed = (Math.random() < 0.5 ? -1 : 1) * 5;
+        ySpeed = (Math.random() < 0.5 ? -1 : 1) * 3;
+        bounceCount = 0;
+        gameOverTime = 0;
+        waitingToRespawn = false;
+        paused = false;
+        running = true;
+        playerOneScore.setText(playerOne.getName() + ": " + playerOne.getScore());
+        playerTwoScore.setText(playerTwo.getName() + ": " + playerTwo.getScore());
+    }
+
+    public void setBouncesPerSpeedIncreases(int bouncesPerSpeedIncreases) {
+        this.bouncesPerSpeedIncreases = bouncesPerSpeedIncreases;
+    }
+
     private void resetBall(){
         waitingToRespawn = true;
         respawnTime = System.currentTimeMillis() + 2000;
@@ -58,7 +84,7 @@ public class BallManager implements Runnable{
     public void run(){
         while(running){
             Platform.runLater(() -> {
-
+                if(paused) return;
                 if(waitingToRespawn){
                     if(System.currentTimeMillis() >= respawnTime) {
                         playerTwoScore.setText(playerTwo.getName() + ": " + playerTwo.getScore());
@@ -97,12 +123,20 @@ public class BallManager implements Runnable{
                     playerTwo.setScore(playerTwo.getScore() + 1);
                     playerTwoScore.setText("GOAL!");
                     resetBall();
+                    bounceCount++;
                 }
 
                 if(CollisionManager.isRightWallCollision(ball, canvas)){
                     playerOne.setScore(playerOne.getScore() + 1);
                     playerOneScore.setText("GOAL!");
                     resetBall();
+                    bounceCount++;
+                }
+
+                if(bounceCount >= bouncesPerSpeedIncreases){
+                    xSpeed *= 1.1;
+                    ySpeed *= 1.1;
+                    bounceCount = 0;
                 }
                 if (CollisionManager.isTopCollision(ball)){
                     ball.setPosY(ball.getRadius());

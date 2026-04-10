@@ -73,6 +73,8 @@ public class HelloController {
                 case S -> playerOne.getRacket().move(20, game.getDimensionY());
                 case UP -> playerTwo.getRacket().move(-20, game.getDimensionY());
                 case DOWN -> playerTwo.getRacket().move(20, game.getDimensionY());
+                case ESCAPE -> ballManager.togglePause();
+                case R -> ballManager.restart();
             }
         });
     }
