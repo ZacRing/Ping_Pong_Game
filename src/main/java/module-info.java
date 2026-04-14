@@ -3,7 +3,6 @@ module com.example.PingPongProject {
     requires javafx.fxml;
     requires java.desktop;
     requires org.junit.jupiter.api;
-    requires org.junit.jupiter.engine;
 
     opens com.example.PingPongProject to javafx.fxml;
     exports com.example.PingPongProject;
