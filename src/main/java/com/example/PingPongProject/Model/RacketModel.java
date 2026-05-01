@@ -1,6 +1,8 @@
 package com.example.PingPongProject.Model;
 
-public class RacketModel extends PosAndSpeed implements  Resizable {
+import java.io.Serializable;
+
+public class RacketModel extends PosAndSpeed implements  Resizable, Serializable {
     private double height;
     private double width;
 

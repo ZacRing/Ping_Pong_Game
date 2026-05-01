@@ -1,6 +1,8 @@
 package com.example.PingPongProject.Model;
 
-public class CircleModel extends PosAndSpeed implements Resizable {
+import java.io.Serializable;
+
+public class CircleModel extends PosAndSpeed implements Resizable, Serializable {
     private Game game;
     private double radius;
 

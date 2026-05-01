@@ -1,6 +1,8 @@
 package com.example.PingPongProject.Model;
 
-public class Player implements Resizable{
+import java.io.Serializable;
+
+public class Player implements Resizable, Serializable {
     private RacketModel racket;
     private String name;
     private int score = 0;

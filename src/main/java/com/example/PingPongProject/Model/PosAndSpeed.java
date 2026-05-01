@@ -1,6 +1,8 @@
 package com.example.PingPongProject.Model;
 
-public class PosAndSpeed {
+import java.io.Serializable;
+
+public class PosAndSpeed implements Serializable {
     protected double posX, posY;
     protected double speedX, speedY;
 

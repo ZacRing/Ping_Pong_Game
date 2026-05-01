@@ -1,6 +1,8 @@
 package com.example.PingPongProject.Model;
 
-public class Game implements Resizable {
+import java.io.Serializable;
+
+public class Game implements Resizable, Serializable {
     private final Player player1, player2;
     private final CircleModel ball;
     private double dimensionX;
